@@ -1,0 +1,245 @@
+{
+  "apiVersion": "v1",
+  "kind": "Prompt",
+  "metadata": {
+    "name": "Aden Freelance ",
+    "description": "Detailed JSON prompt for a consultation request website design in Figma AI, focusing on Arabic RTL layout, 3D design, and blue color palette.",
+    "language": "Arabic",
+    "direction": "rtl",
+    "type": "website"
+  },
+  "spec": {
+    "projectGoals": "Design a dedicated Arabic-language website for requesting consultations, featuring a modern 3D aesthetic and a focus on user experience and security.",
+    "designStyle": {
+      "aesthetic": "3D/Dimensional Design",
+      "colorPalette": "Predominantly Blue Tones (e.g., deep blue, sky blue, aqua), with complementary whites and subtle accents.",
+      "typography": "Modern Arabic font that supports RTL direction effectively.",
+      "layoutDirection": "RTL (Right-to-Left)"
+    },
+    "pages": [
+      {
+        "name": "الصفحة الأساسية (الرئيسية)",
+        "url": "/",
+        "content": [
+          {
+            "type": "Introduction Text",
+            "data": "نص تعريفي موجز عن الموقع وخدماته."
+          },
+          {
+            "type": "Sections Display",
+            "dataOrigin": "API:http://127.0.0.1:8000/api/departments/",
+            "designNotes": "عرض الأقسام بشكل مميز وغير تقليدي (ليس شريط تنقل/نافيجشن بار). يمكن أن تكون على شكل بطاقات كبيرة أو كائنات ثلاثية الأبعاد بارزة في الصفحة.",
+            "dataFromApiLooksLike": "[{\"id\": 1, \"name\": \"قسم 1\", \"slug\": \"qsm-1\", \"status\": 1}, {\"id\": 2, \"name\": \"قسم 2\", \"slug\": \"qsm-2\", \"status\": 1}]"
+          }
+        ]
+      },
+      {
+        "name": "عرض مستشاري القسم",
+        "url": "/departments/{slug}",
+        "content": [
+          {
+            "type": "Consultants List",
+            "dataOrigin": "API:http://127.0.0.1:8000/api/departments/{slug}",
+            "designNotes": "عرض بيانات المستشارين على شكل بطاقات (Cards) مميزة وجذابة ثلاثية الأبعاد، تتضمن صورة، اسم، وتخصص.",
+            "dataFromApiLooksLike": ""[{
+	"status": true,
+	"data": {
+		"id": 5,
+		"name": "نمكتخمتىهمن",
+		"slug": "nmktkhmthmn",
+		"consultants": [
+			{
+				"id": 1,
+				"name": "تن",
+				"email": "asaam4292@gmail.com",
+				"phone": null,
+				"profession": "تنمت",
+				"experience": "1-2",
+				"bio": "اتن",
+				"price": "20000-30000",
+				"completed_requests": 0,
+				"image": "http://127.0.0.1:8000/storage/46/01K818XEGHKDMQ6J38EBX7NY8V.png"
+			}
+		]
+	}
+}]"
+          }
+        ]
+      },
+      {
+        "name": "إرسال طلب استشارة",
+        "url": "/consultant/",
+        "content": [
+          {
+            "type": "Consultation Request Form",
+            "dataDestination": "API: POST http://127.0.0.1:8000/api/consultation-requests",
+            "fields": [{
+    "title": "استشارة نفسية للأطفال",
+	   "phone":"4545421",
+    "description": "أحتاج إلى نصائح حول التعامل مع طفل قلق ومتوتر في المدرسة.",
+    "consultation_date": "2025-10-25",
+    "consultant_id": 1
+}
+
+            ],
+            "security": {
+              "recaptcha": "Recaptcha-like 'أنا لست روبوت' زر قبل الإرسال.",
+              "validation": "Form validation (تحقق من صحة الإدخالات) في حقول النموذج."
+            }
+          }
+        ]"
+      },
+      {
+        "name": "عرض كل المستشارين",
+        "url": "/consultants",
+        "content": [
+          {
+            "type": "All Consultants List",
+            "dataOrigin": "API: /api/consultants",
+            "designNotes": "عرض شامل لكل المستشارين المتاحين بنفس تصميم البطاقات المميز المستخدم في صفحة القسم.",
+            "dataFromApiLooksLike": "[{
+	"status": true,
+	"data": [
+		{
+			"id": 1,
+			"name": "تن",
+			"phone": null,
+			"email": "asaam4292@gmail.com",
+			"profession": "تنمت",
+			"experience": "1-2",
+			"department": "نمكتخمتىهمن",
+			"bio": "اتن",
+			"price": "20000-30000",
+			"status": true,
+			"completed_requests": 6,
+			"image": "http://127.0.0.1:8000/storage/46/01K818XEGHKDMQ6J38EBX7NY8V.png"
+		},
+		{
+			"id": 2,
+			"name": "علي",
+			"phone": null,
+			"email": "asasa@gmail.com",
+			"profession": "صيانة شبكات",
+			"experience": "4-6",
+			"department": "اختبار",
+			"bio": "س",
+			"price": "20000-30000",
+			"status": true,
+			"completed_requests": 0,
+			"image": "http://127.0.0.1:8000/storage/48/01K81EZHCCGEWEDPZ0MFK0AMWT.png"
+		},
+		{
+			"id": 3,
+			"name": "أحمد علي",
+			"phone": null,
+			"email": "ahmed@example.com",
+			"profession": "طبيب نفسي",
+			"experience": "4-6",
+			"department": "test",
+			"bio": "أهتم بالصحة النفسية للأطفال والمراهقين",
+			"price": "20000-30000",
+			"status": true,
+			"completed_requests": 0,
+			"image": null
+		},
+		{
+			"id": 4,
+			"name": "أحمد علي",
+			"phone": null,
+			"email": "م@example.com",
+			"profession": "طبيب نفسي",
+			"experience": "4-6",
+			"department": "test",
+			"bio": "أهتم بالصحة النفسية للأطفال والمراهقين",
+			"price": "20000-30000",
+			"status": true,
+			"completed_requests": 0,
+			"image": null
+		},
+		{
+			"id": 5,
+			"name": "أحمد علي",
+			"phone": null,
+			"email": "f@example.com",
+			"profession": "طبيب نفسي",
+			"experience": "4-6",
+			"department": "test",
+			"bio": "أهتم بالصحة النفسية للأطفال والمراهقين",
+			"price": "20000-30000",
+			"status": true,
+			"completed_requests": 0,
+			"image": null
+		},
+		{
+			"id": 6,
+			"name": "أحمد علي",
+			"phone": null,
+			"email": "55@example.com",
+			"profession": "طبيب نفسي",
+			"experience": "4-6",
+			"department": "test",
+			"bio": "أهتم بالصحة النفسية للأطفال والمراهقين",
+			"price": "20000-30000",
+			"status": true,
+			"completed_requests": 0,
+			"image": "http://127.0.0.1:8000/storage/50/01K86FVH915D7KSXG2JNFV254D.png"
+		},
+		{
+			"id": 8,
+			"name": "أحمد علي",
+			"phone": null,
+			"email": "ahmefhfd@example.com",
+			"profession": "طبيب نفسي",
+			"experience": "4-6",
+			"department": "نمكتخمتىهمن",
+			"bio": "أهتم بالصحة النفسية للأطفال والمراهقين",
+			"price": "20000-30000",
+			"status": true,
+			"completed_requests": 3,
+			"image": null
+		}
+	]
+}]"
+          }
+        ]
+      },
+      {
+        "name": "التسجيل كمستشار",
+        "url": "/register-as-consultant",
+        "content": [
+          {
+            "type": "Consultant Registration Form",
+            "dataDestination": "API: POST /api/register/consultant",
+            "fields": [
+              "الاسم الكامل",
+              "التخصص",
+              "الخبرات",
+              "الوثائق المطلوبة (رفع ملفات)",
+              "معلومات الاتصال"
+            ],
+            "security": {
+              "recaptcha": "Recaptcha-like 'أنا لست روبوت' زر قبل الإرسال.",
+              "validation": "Form validation (تحقق من صحة الإدخالات) في حقول النموذج."
+            }
+          }
+        ]
+      },
+      {
+        "name": "من نحن",
+        "url": "/about-us",
+        "content": [
+          {
+            "type": "Company/Platform Overview",
+            "data": "نص تفصيلي عن رؤية الموقع، رسالته، والقيم التي يقدمها."
+          }
+        ]
+      }
+    ],
+    "securityFeatures": {
+      "formSecurity": {
+        "recaptcha": "Captcha/Verification Button: 'أنا لست روبوت' زر في كل نموذج إرسال.",
+        "validation": "Client-Side Validation: تحقق من صحة البيانات المدخلة قبل الإرسال."
+      }
+    }
+  }
+}

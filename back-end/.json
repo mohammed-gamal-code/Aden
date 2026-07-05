@@ -1,0 +1,85 @@
+{
+  "project_description": "موقع إلكتروني عربي خاص بطلبات الاستشارة الطبية والنفسية والاجتماعية، بتصميم حديث ثلاثي الأبعاد واتجاه من اليمين إلى اليسار (RTL). واجهة المستخدم باللغة العربية بالكامل وتميل ألوانها إلى الأزرق بدرجاته. الموقع متجاوب مع الجوال والحاسوب.",
+
+  "style": {
+    "theme_color": "#1976D2",
+    "design_type": "3D",
+    "language": "ar",
+    "direction": "rtl",
+    "font": "Tajawal, sans-serif"
+  },
+
+  "pages": [
+    {
+      "name": "الصفحة الرئيسية",
+      "url": "/",
+      "description": "تحتوي على نص تعريفي بالموقع وأقسام الاستشارات المعروضة بشكل مميز (وليس عبر شريط تنقل). الأقسام تُعرض بتصميم ثلاثي الأبعاد مع صور أو أيقونات جذابة.",
+      "data_source": "GET /api/departments",
+      "components": [
+        "قسم تعريفي نصي عن الموقع",
+        "شبكة أقسام (كاردات 3D للأقسام)"
+      ]
+    },
+    {
+      "name": "صفحة القسم",
+      "url": "/category/{id}",
+      "description": "تعرض قائمة الاستشاريين المنتمين لهذا القسم على شكل بطاقات 3D أنيقة تحتوي على صورة الاستشاري، اسمه، تخصصه، وأزرار للتواصل أو لطلب استشارة.",
+      "data_source": "GET /api/consultants?category_id={id}",
+      "components": [
+        "شبكة بطاقات الاستشاريين",
+        "زر طلب استشارة"
+      ]
+    },
+    {
+      "name": "صفحة طلب الاستشارة",
+      "url": "/consultation-request",
+      "description": "نموذج إرسال طلب استشارة يحتوي على الحقول (الاسم، البريد الإلكتروني، القسم، نص الطلب) مع تحقق كامل من صحة البيانات (validation) وتأكيد أنك لست روبوت عبر reCAPTCHA.",
+      "data_target": "POST /api/consultation-requests",
+      "components": [
+        "نموذج الإدخال",
+        "زر إرسال",
+        "تحقق من reCAPTCHA"
+      ]
+    },
+    {
+      "name": "صفحة جميع الاستشاريين",
+      "url": "/consultants",
+      "description": "تعرض جميع الاستشاريين في الموقع بشكل شبكي ثلاثي الأبعاد مع إمكانية البحث أو الفلترة حسب القسم أو الاسم.",
+      "data_source": "GET /api/consultants",
+      "components": [
+        "بحث وفلترة",
+        "بطاقات استشاريين 3D"
+      ]
+    },
+    {
+      "name": "صفحة التسجيل كاستشاري",
+      "url": "/register-consultant",
+      "description": "نموذج تسجيل استشاري جديد يحتوي على حقول الاسم، البريد، التخصص، السيرة الذاتية، ورابط الصورة. مع تحقق كامل من البيانات وتأكيد أنك لست روبوت.",
+      "data_target": "POST /api/consultants/register",
+      "components": [
+        "نموذج التسجيل",
+        "تحقق من reCAPTCHA",
+        "إشعار نجاح التسجيل"
+      ]
+    },
+    {
+      "name": "صفحة من نحن",
+      "url": "/about",
+      "description": "تحتوي على تعريف بفريق الموقع، هدف المشروع، ورسالة الثقة والأمان في تقديم الاستشارات.",
+      "data_source": null,
+      "components": [
+        "نص وصور تعريفية",
+        "تأثيرات 3D خفيفة"
+      ]
+    }
+  ],
+
+  "global_requirements": {
+    "rtl_support": true,
+    "language": "Arabic",
+    "responsive_design": true,
+    "recaptcha_required": true,
+    "validation_on_forms": true,
+    "api_base_url": "https://example.com/api"
+  }
+}
